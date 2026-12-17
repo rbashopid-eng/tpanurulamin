@@ -1,0 +1,15 @@
+{
+  "name": "absensi-pengajar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web app absensi harian pengajar di Cloudflare Workers + D1",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute absensi-pengajar-db --remote --file=./schema.sql",
+    "db:init:local": "wrangler d1 execute absensi-pengajar-db --local --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}

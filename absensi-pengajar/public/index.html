@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aplikasi absensi harian pengajar" />
+  <title>Absensi Harian Pengajar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EAB%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- ================= LOGIN ================= -->
+  <section id="login-view" class="login-wrap">
+    <form id="login-form" class="login-card">
+      <div class="brand">
+        <div class="brand-logo">AB</div>
+        <div>
+          <h1>Absensi Pengajar</h1>
+          <p>Sistem absensi harian pengajar</p>
+        </div>
+      </div>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="login-password" placeholder="Masukkan password" autocomplete="current-password" required />
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+      <p id="login-error" class="error-text"></p>
+    </form>
+  </section>
+
+  <!-- ================= APLIKASI ================= -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">AB</div>
+        <div>
+          <h1>Absensi Harian Pengajar</h1>
+          <p id="today-label" class="muted"></p>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn btn-ghost">Keluar</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="teachers">Data Pengajar</button>
+      <button class="tab" data-tab="history">Riwayat</button>
+      <button class="tab" data-tab="report">Laporan</button>
+    </nav>
+
+    <main class="container">
+      <!-- Dashboard -->
+      <section id="tab-dashboard" class="tab-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Absensi Hari Ini</h2>
+            <p class="muted" id="dash-date-label"></p>
+          </div>
+          <div class="row">
+            <input type="date" id="dash-date" class="input" />
+            <button id="dash-refresh" class="btn btn-ghost">Muat Ulang</button>
+          </div>
+        </div>
+        <div class="stats" id="dash-stats"></div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nama</th><th>Mapel</th><th>Masuk</th><th>Pulang</th><th>Status</th><th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="dash-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Pengajar -->
+      <section id="tab-teachers" class="tab-panel hidden">
+        <div class="panel-head">
+          <h2>Data Pengajar</h2>
+          <button id="add-teacher-btn" class="btn btn-primary">+ Tambah Pengajar</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Nama</th><th>NIP</th><th>Mapel</th><th>Status</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="teachers-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Riwayat -->
+      <section id="tab-history" class="tab-panel hidden">
+        <div class="panel-head">
+          <h2>Riwayat Absensi</h2>
+          <div class="row">
+            <label class="inline-field"><span>Dari</span><input type="date" id="hist-from" class="input" /></label>
+            <label class="inline-field"><span>Sampai</span><input type="date" id="hist-to" class="input" /></label>
+            <button id="hist-load" class="btn btn-primary">Tampilkan</button>
+            <button id="hist-export" class="btn btn-ghost">Export CSV</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Tanggal</th><th>Nama</th><th>Mapel</th><th>Masuk</th><th>Pulang</th><th>Status</th><th>Keterangan</th></tr>
+              </thead>
+              <tbody id="hist-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Laporan -->
+      <section id="tab-report" class="tab-panel hidden">
+        <div class="panel-head">
+          <h2>Laporan Bulanan</h2>
+          <div class="row">
+            <input type="month" id="report-month" class="input" />
+            <button id="report-load" class="btn btn-primary">Tampilkan</button>
+            <button id="report-export" class="btn btn-ghost">Export CSV</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Nama</th><th>Mapel</th><th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Sakit</th><th>Alpa</th><th>Total</th></tr>
+              </thead>
+              <tbody id="report-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Judul</h3>
+        <button id="modal-close" class="icon-btn" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

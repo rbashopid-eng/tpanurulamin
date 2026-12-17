@@ -1,0 +1,31 @@
+# ============================================================
+#  Absensi Harian Pengajar — konfigurasi Cloudflare Workers
+#  Deploy: Worker + Static Assets + Database D1
+# ============================================================
+
+name = "absensi-pengajar"
+main = "src/index.js"
+compatibility_date = "2024-11-06"
+
+# Frontend statis disajikan lewat binding ASSETS (folder ./public).
+# Worker dijalankan lebih dulu untuk menangani rute /api/*,
+# rute lain diteruskan ke aset statis.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# Database D1 — ganti database_id dengan ID hasil `wrangler d1 create`
+[[d1_databases]]
+binding = "DB"
+database_name = "absensi-pengajar-db"
+database_id = "GANTI_DENGAN_DATABASE_ID_ANDA"
+
+# Variabel non-rahasia
+[vars]
+JAM_MASUK = "07:30"
+
+# Rahasia (set lewat CLI, jangan simpan di file ini):
+#   wrangler secret put APP_PASSWORD
+#   wrangler secret put AUTH_SECRET

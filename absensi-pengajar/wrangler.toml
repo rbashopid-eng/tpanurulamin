@@ -1,0 +1,24 @@
+name = "absensi-pengajar"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Sajikan file statis dari folder ./public (index.html, app.js, styles.css)
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Variabel non-rahasia (bisa diubah lewat dashboard Cloudflare bila perlu)
+[vars]
+JAM_MASUK = "07:30"
+
+# Database D1
+# 1) Jalankan: npx wrangler d1 create absensi-pengajar-db
+# 2) Salin "database_id" hasil perintah itu ke bawah ini
+[[d1_databases]]
+binding = "DB"
+database_name = "absensi-pengajar-db"
+database_id = "GANTI_DENGAN_ID_D1_ANDA"
+
+# Rahasia (jangan ditulis di file ini). Set lewat terminal:
+#   npx wrangler secret put APP_PASSWORD   -> password login
+#   npx wrangler secret put AUTH_SECRET    -> kunci acak penanda tangan sesi

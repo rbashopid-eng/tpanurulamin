@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "absensi-pengajar",
+  "main": "src/index.js",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      // Nilai database_id diisi otomatis setelah `npm run db:create`.
+      "binding": "DB",
+      "database_name": "absensi_pengajar",
+      "database_id": "REPLACE_WITH_DATABASE_ID"
+    }
+  ]
+}

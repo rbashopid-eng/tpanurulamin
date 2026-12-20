@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Absensi Pengajar</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Absensi Pengajar</h1>
+      <span id="conn" class="pill">Menghubungkan…</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="harian">Absensi Harian</button>
+      <button class="tab" data-tab="pengajar">Data Pengajar</button>
+      <button class="tab" data-tab="rekap">Rekap</button>
+    </nav>
+
+    <main>
+      <!-- Absensi Harian -->
+      <section id="tab-harian" class="panel">
+        <div class="toolbar">
+          <label>Tanggal <input type="date" id="tgl" /></label>
+          <button id="btn-refresh" class="btn">Muat Ulang</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Mapel</th>
+                <th>Jam Masuk</th>
+                <th>Jam Pulang</th>
+                <th>Status</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-harian"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Data Pengajar -->
+      <section id="tab-pengajar" class="panel hidden">
+        <form id="form-pengajar" class="toolbar">
+          <label>Nama <input type="text" id="p-nama" required placeholder="Nama pengajar" /></label>
+          <label>NIP <input type="text" id="p-nip" placeholder="NIP (opsional)" /></label>
+          <label>Mapel <input type="text" id="p-mapel" placeholder="Mata pelajaran (opsional)" /></label>
+          <button class="btn primary">Tambah</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nama</th><th>NIP</th><th>Mapel</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="tbody-pengajar"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Rekap -->
+      <section id="tab-rekap" class="panel hidden">
+        <div class="toolbar">
+          <label>Dari <input type="date" id="r-dari" /></label>
+          <label>Sampai <input type="date" id="r-sampai" /></label>
+          <button id="btn-rekap" class="btn">Tampilkan</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th><th>Hadir</th><th>Terlambat</th><th>Izin</th>
+                <th>Sakit</th><th>Alpha</th><th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-rekap"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
